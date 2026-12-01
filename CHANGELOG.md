@@ -1,5 +1,31 @@
 # Changelog
 
+## [1.2.0] - 2026-11-30
+
+One-click use, and vendor updates inside the 8.2 line no longer stop the script. The actions, their defaults and the switches are unchanged from 1.1.0.
+
+### Added
+
+- One-click launchers next to the script: `一键去广告.cmd` asks for administrator rights once, lists the Keep switches with a short Chinese description (type their numbers and press Enter; Enter alone or 15 seconds without input keeps none), stops the client if it is running, runs `-Install -Interactive`, starts the client again and prints a Chinese summary of what changed, what was kept and how to undo. `撤销.cmd` runs `-Uninstall -Interactive` the same way. They find the script by their own folder, work from paths with spaces, `&` or Chinese characters, and never download anything. The release zip keeps their Chinese file names.
+- `-Interactive`, used by the launchers together with `-Install` or `-Uninstall`.
+- Version family `8.2.*`. On an 8.2 build other than the tested 8.2.1.102, every version-agnostic action still runs (placeholders, the write-deny entry, firewall rules, registry values, the service start type, notification settings, browser policy, hosts). Actions pinned to a file build wait as `PEND` with one summary line `new version X: N pinned edit(s) pending adaptation (ids)`. `PEND` is not a failure, so `-Install` still registers the watch task. In this script those are the two `-StubAdVideos` stubs when the video files changed, and `-PatchCoreAsar`.
+- Automatic re-pinning of vendor edits on a new build of the family: when every anchor of an edit matches exactly its count on the new file and the post-checks pass (asar read-back, XML well-formedness, a JS syntax check when node is available), the new sha256 is recorded in `learned-pins.json` in the state folder and the edit runs, with the usual backup and undo. Byte patches re-pin only with `allowRepin: true`. In this script the only vendor edit, the experimental `-PatchCoreAsar`, is marked `buildPinned` and is never re-pinned, not even on 8.2.1.102 (a `core.asar` that changed under the same version number fails as drift and nothing is written), because it already crash-loops the client on 8.2.1.102.
+- New-version notice: the first watch run on a version outside the tested set writes one `NOTICE` line to `history.log`; if you created `notify.cmd` in `%ProgramData%\AppDebloat\baidunetdisk` yourself, it is called once with the app name and version. The script ships no notification endpoint.
+- Attribution: a "Built with app-debloat" badge, a short Acknowledgements and Citation section in the README, and `CITATION.cff` with a reference to [app-debloat](https://github.com/SanJerry007/app-debloat). The script's first line names the engine version that generated it.
+- `.gitattributes` keeps CRLF line endings for the `.cmd` launchers.
+
+### Changed
+
+- Concise docs: the README keeps the tagline, quick start, the table of default blocks and Keep switches, limitations and citation; the full option reference, watch mode, undo, side effects and FAQ moved to `docs/how-it-works.md`.
+- Regenerated with app-debloat 1.8.1.
+- `-Apply`, `-Install` and `-Auto` refuse only versions outside `8.2.*` (exit code 2); `-Force` treats such a version as a new build of the family. The watch task writes a `REFUSED` line to `history.log` for them.
+- The watch task's history line ends with `PENDING: <ids>` while actions wait for adaptation.
+
+### Notes
+
+- Upgrading from 1.1.0: run `-Install` again with your switches, or double-click `一键去广告.cmd`. A double click saves only the Keep switches picked in its menu; options added on the command line before (such as `-RemoveStagedUpdate`) are dropped from the watch task, while their applied changes stay.
+- Tested version: still only 8.2.1.102. On this machine a dry run with every option except `-PatchCoreAsar` plans 0 changes over the 1.1.0 install.
+
 ## [1.1.0] - 2026-11-30
 
 Keep only the core. Sign-in, browsing files, upload, download (offline and in-client BitTorrent downloads included), share links and sync stay; every other feature and the client's own changes to the system are blocked by default. Options are now mostly Keep switches that keep one feature. In-window ads are not removed in this release: the edit of the UI bundle that would hide them makes the client crash-loop, so it ships off as an experimental option.

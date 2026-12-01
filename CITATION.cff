@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this script or its method, please cite it as below."
+title: "baidu-netdisk-debloat"
+type: software
+authors:
+  - alias: "SanJerry007"
+version: "1.2.0"
+date-released: "2026-11-30"
+license: MIT
+repository-code: "https://github.com/SanJerry007/baidu-netdisk-debloat"
+url: "https://github.com/SanJerry007/baidu-netdisk-debloat"
+abstract: "Debloat Baidu Netdisk 8.2 on Windows down to the netdisk itself: no updaters, log upload, Office add-in, context menu, autostart or inbound P2P, no exe or DLL patching, every change journaled and reversible."
+keywords:
+  - baidu-netdisk
+  - debloat
+  - windows
+  - powershell
+references:
+  - type: software
+    title: "app-debloat"
+    authors:
+      - alias: "SanJerry007"
+    version: "1.8.1"
+    url: "https://github.com/SanJerry007/app-debloat"
+    repository-code: "https://github.com/SanJerry007/app-debloat"
+    license: MIT
+    abstract: "Debloat one rogue Windows app: map its launch chain, gates and self-repair, then durably block ads, AI add-ons, telemetry and updaters."
